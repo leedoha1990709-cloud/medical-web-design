@@ -394,6 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('programModal');
   const feeModal = document.getElementById('feeModal');
   const journalModal = document.getElementById('journalModal');
+  const privacyModal = document.getElementById('privacyModal');
   const journalGrid = document.getElementById('journalGrid');
   const reservationForm = document.getElementById('reservationForm');
   const resProgram = document.getElementById('resProgram');
@@ -405,6 +406,15 @@ document.addEventListener('DOMContentLoaded', () => {
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   // Demo Ribbon & Sticky Header
@@ -482,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeAllModals() {
-    [modal, feeModal, journalModal].forEach((m) => {
+    [modal, feeModal, journalModal, privacyModal].forEach((m) => {
       if (m?.classList.contains('open')) {
         m.classList.remove('open');
         m.setAttribute('aria-hidden', 'true');
@@ -491,12 +501,24 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
+  function openModal(el) {
+    if (!el) return;
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
   document.getElementById('modalCloseBtn')?.addEventListener('click', closeAllModals);
   modal?.addEventListener('click', (e) => { if (e.target === modal) closeAllModals(); });
   document.getElementById('feeCloseBtn')?.addEventListener('click', closeAllModals);
   feeModal?.addEventListener('click', (e) => { if (e.target === feeModal) closeAllModals(); });
   document.getElementById('journalCloseBtn')?.addEventListener('click', closeAllModals);
   journalModal?.addEventListener('click', (e) => { if (e.target === journalModal) closeAllModals(); });
+  document.getElementById('privacyCloseBtn')?.addEventListener('click', closeAllModals);
+  privacyModal?.addEventListener('click', (e) => { if (e.target === privacyModal) closeAllModals(); });
+  ['openPrivacyModalBtn', 'openPrivacyFooterBtn'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => openModal(privacyModal));
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllModals(); });
 
   function renderJournal() {
@@ -676,9 +698,26 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(currentLang === 'en' ? 'Clinic address copied!' : '병원 주소가 클립보드에 복사되었습니다.');
   });
 
-  const kakaoNotice = () => showToast(currentLang === 'en' ? 'Demo mode: KakaoTalk channel URL connects on launch.' : '데모 샘플입니다. 실제 납품 시 병원 카카오톡 채널 URL이 연결됩니다.');
+  let activeKakaoUrl = '';
+  const kakaoNotice = () => {
+    if (activeKakaoUrl && /^https?:\/\//i.test(activeKakaoUrl)) {
+      window.open(activeKakaoUrl, '_blank', 'noopener');
+      return;
+    }
+    showToast(currentLang === 'en' ? 'Demo mode: KakaoTalk channel URL connects on launch.' : '데모 샘플입니다. 실제 납품 시 병원 카카오톡 채널 URL이 연결됩니다.');
+  };
   ['kakaoConsultBtn', 'dockKakaoBtn', 'mbbKakaoBtn'].forEach((id) => document.getElementById(id)?.addEventListener('click', kakaoNotice));
   document.getElementById('scrollTopBtn')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Reservation UX helpers: min date = today, auto-hyphen phone
+  const resDateInput = document.getElementById('resDate');
+  if (resDateInput) resDateInput.min = new Date().toISOString().split('T')[0];
+  document.getElementById('resPhone')?.addEventListener('input', (e) => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (digits.length <= 3) e.target.value = digits;
+    else if (digits.length <= 7) e.target.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+    else e.target.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+  });
 
   // Reservation Submit (Real Local Backend + Static Fallback)
   reservationForm?.addEventListener('submit', async (e) => {
@@ -729,6 +768,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderScStep(scState.step);
     renderFeeTable();
     renderJournal();
+    if (lang === 'ko' && typeof reapplySavedCustom === 'function') reapplySavedCustom();
   }
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -756,7 +796,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Local-Only Control Room
   const host = window.location.hostname;
   const isLocalEnv = !host || host === 'localhost' || host === '127.0.0.1' ||
-    host.startsWith('192.168.') || host.startsWith('10.') || window.location.protocol === 'file:';
+    host.startsWith('192.168.') || host.startsWith('10.') ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host) || window.location.protocol === 'file:';
 
   const controlDrawer = document.getElementById('controlDrawer');
   const openControlBtns = [
@@ -768,7 +809,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!isLocalEnv) {
     openControlBtns.forEach((b) => { b.style.display = 'none'; });
     if (controlDrawer) controlDrawer.style.display = 'none';
-    return;
   }
 
   const toggleControlDrawer = (forceOpen) => {
@@ -781,7 +821,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   openControlBtns.forEach((b) => b.addEventListener('click', () => toggleControlDrawer(true)));
   document.getElementById('closeControlBtn')?.addEventListener('click', () => toggleControlDrawer(false));
-  if (window.innerWidth >= 1100) toggleControlDrawer(true);
+  if (isLocalEnv && window.innerWidth >= 1100) toggleControlDrawer(true);
 
   document.querySelectorAll('.cd-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -808,9 +848,9 @@ document.addEventListener('DOMContentLoaded', () => {
       inboxList.innerHTML = items.length
         ? items.map((it) => `
             <div class="cd-inbox-item">
-              <div class="cd-inbox-item-top"><span>${it.name} (${it.phone})</span><span>${it.createdAt || ''}</span></div>
-              <div class="cd-inbox-item-meta">${it.program || '-'}${it.date ? ' · 희망일: ' + it.date : ''}</div>
-              ${it.memo ? `<div class="cd-inbox-item-memo">${it.memo}</div>` : ''}
+              <div class="cd-inbox-item-top"><span>${escapeHtml(it.name)} (${escapeHtml(it.phone)})</span><span>${escapeHtml(it.createdAt || '')}</span></div>
+              <div class="cd-inbox-item-meta">${escapeHtml(it.program || '-')}${it.date ? ' · 희망일: ' + escapeHtml(it.date) : ''}</div>
+              ${it.memo ? `<div class="cd-inbox-item-memo">${escapeHtml(it.memo)}</div>` : ''}
             </div>
           `).join('')
         : '<p class="cd-help">접수된 상담 예약이 아직 없습니다.</p>';
@@ -894,22 +934,83 @@ document.addEventListener('DOMContentLoaded', () => {
     addLog('활동 로그가 초기화되었습니다.');
   });
 
-  // Live Customizer
+  // Live Customizer & Client Handoff Config
   const STORAGE_KEY = 'luminous_clinic_custom_v1';
-  const DEFAULTS = { brandKo: '메종 루미에르 피부과의원', brandEn: 'MAISON LUMIÈRE', heroTitle: '빛이 머무는 피부 본연의 결', phone: '02-540-0000', gold: '#A88963' };
+  const DEFAULTS = {
+    brandKo: '메종 루미에르 피부과의원',
+    brandEn: 'MAISON LUMIÈRE',
+    heroTitle: '빛이 머무는 피부 본연의 결',
+    phone: '02-540-0000',
+    director: '윤서현',
+    bizNo: '000-00-00000',
+    address: '서울특별시 강남구 압구정로 412, 메종 루미에르 타워 4F',
+    kakaoUrl: '',
+    gold: '#A88963'
+  };
   let selectedGold = DEFAULTS.gold;
+
+  const syncEditorInputs = (cfg) => {
+    const fieldMap = {
+      editBrandKo: cfg.brandKo,
+      editBrandEn: cfg.brandEn,
+      editHeroTitle: cfg.heroTitle,
+      editPhone: cfg.phone,
+      editDirector: cfg.director,
+      editBizNo: cfg.bizNo,
+      editAddress: cfg.address,
+      editKakaoUrl: cfg.kakaoUrl
+    };
+    Object.entries(fieldMap).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val ?? '';
+    });
+    selectedGold = cfg.gold || DEFAULTS.gold;
+    document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s.dataset.gold === selectedGold));
+  };
+
+  const readEditorConfig = () => ({
+    brandKo: document.getElementById('editBrandKo')?.value.trim() || DEFAULTS.brandKo,
+    brandEn: document.getElementById('editBrandEn')?.value.trim() || DEFAULTS.brandEn,
+    heroTitle: document.getElementById('editHeroTitle')?.value.trim() || DEFAULTS.heroTitle,
+    phone: document.getElementById('editPhone')?.value.trim() || DEFAULTS.phone,
+    director: document.getElementById('editDirector')?.value.trim() || DEFAULTS.director,
+    bizNo: document.getElementById('editBizNo')?.value.trim() || DEFAULTS.bizNo,
+    address: document.getElementById('editAddress')?.value.trim() || DEFAULTS.address,
+    kakaoUrl: document.getElementById('editKakaoUrl')?.value.trim() || '',
+    gold: selectedGold
+  });
 
   const applyCustomSettings = (cfg) => {
     document.querySelector('.brand-ko').textContent = cfg.brandKo;
     document.querySelector('.brand-en').textContent = cfg.brandEn;
     document.querySelector('.hero-title').textContent = cfg.heroTitle;
     document.querySelector('.phone-highlight').textContent = cfg.phone;
+    document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = `tel:${cfg.phone}`; });
+    const ft1 = document.querySelector('[data-i18n="ft_info1"]');
+    const ft2 = document.querySelector('[data-i18n="ft_info2"]');
+    if (ft1) ft1.textContent = `상호명: ${cfg.brandKo} | 대표원장: ${cfg.director} | 사업자등록번호: ${cfg.bizNo}`;
+    if (ft2) ft2.textContent = `주소: ${cfg.address} | 대표전화: ${cfg.phone}`;
+    const addrEl = document.getElementById('clinicAddressText');
+    if (addrEl) {
+      const sub = addrEl.querySelector('small')?.outerHTML || '';
+      addrEl.innerHTML = `${escapeHtml(cfg.address)}${sub ? '<br />' + sub : ''}`;
+    }
+    activeKakaoUrl = cfg.kakaoUrl || '';
     document.documentElement.style.setProperty('--gold', cfg.gold);
   };
 
+  function reapplySavedCustom() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved) applyCustomSettings({ ...DEFAULTS, ...saved });
+    } catch (_) {}
+  }
+
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved) applyCustomSettings({ ...DEFAULTS, ...saved });
+    const initialCfg = saved ? { ...DEFAULTS, ...saved } : DEFAULTS;
+    applyCustomSettings(initialCfg);
+    syncEditorInputs(initialCfg);
   } catch (_) {}
 
   document.querySelectorAll('.swatch').forEach((sw) => {
@@ -922,13 +1023,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('saveCustomBtn')?.addEventListener('click', () => {
-    const cfg = {
-      brandKo: document.getElementById('editBrandKo')?.value.trim() || DEFAULTS.brandKo,
-      brandEn: document.getElementById('editBrandEn')?.value.trim() || DEFAULTS.brandEn,
-      heroTitle: document.getElementById('editHeroTitle')?.value.trim() || DEFAULTS.heroTitle,
-      phone: document.getElementById('editPhone')?.value.trim() || DEFAULTS.phone,
-      gold: selectedGold
-    };
+    const cfg = readEditorConfig();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
     applyCustomSettings(cfg);
     addLog(`🎨 실시간 수정 적용: ${cfg.brandKo}`);
@@ -936,13 +1031,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('exportCustomBtn')?.addEventListener('click', async () => {
-    const cfg = {
-      brandKo: document.getElementById('editBrandKo')?.value.trim() || DEFAULTS.brandKo,
-      brandEn: document.getElementById('editBrandEn')?.value.trim() || DEFAULTS.brandEn,
-      heroTitle: document.getElementById('editHeroTitle')?.value.trim() || DEFAULTS.heroTitle,
-      phone: document.getElementById('editPhone')?.value.trim() || DEFAULTS.phone,
-      gold: selectedGold
-    };
+    const cfg = readEditorConfig();
     try {
       await navigator.clipboard.writeText(JSON.stringify(cfg, null, 2));
       showToast('현재 커스텀 설정 JSON이 클립보드에 복사되었습니다.');
@@ -951,9 +1040,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('resetCustomBtn')?.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
-    selectedGold = DEFAULTS.gold;
     applyCustomSettings(DEFAULTS);
+    syncEditorInputs(DEFAULTS);
     addLog('🔄 실시간 수정기가 기본값으로 복원되었습니다.');
     showToast('기본값으로 복원되었습니다.');
+  });
+
+  // Persist handoff checklist state
+  const HANDOFF_KEY = 'luminous_handoff_chk_v1';
+  const handoffBoxes = document.querySelectorAll('.handoff-chk');
+  try {
+    const savedChecks = JSON.parse(localStorage.getItem(HANDOFF_KEY) || '[]');
+    handoffBoxes.forEach((chk, idx) => { chk.checked = Boolean(savedChecks[idx]); });
+  } catch (_) {}
+  handoffBoxes.forEach((chk) => {
+    chk.addEventListener('change', () => {
+      localStorage.setItem(HANDOFF_KEY, JSON.stringify(Array.from(handoffBoxes).map((c) => c.checked)));
+    });
   });
 });

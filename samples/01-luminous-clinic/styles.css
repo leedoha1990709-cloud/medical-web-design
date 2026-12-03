@@ -1465,6 +1465,60 @@ body.mobile-preview-mode {
 .cd-inbox-item-meta { color: #B5AEA4; font-size: 0.74rem; margin-bottom: 4px; }
 .cd-inbox-item-memo { color: #E2DDD4; font-size: 0.76rem; }
 
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.privacy-inline-btn {
+  font-size: 0.78rem;
+  color: var(--gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.footer-links-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.footer-sep { color: rgba(255, 255, 255, 0.35); }
+.privacy-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.privacy-modal-body strong { color: var(--ink); }
+.cd-handoff-box {
+  margin-top: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cd-handoff-box strong { font-size: 0.82rem; color: #F2D7B3; }
+.cd-check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #E2DDD4;
+  cursor: pointer;
+}
+.cd-check-item input:checked + span {
+  text-decoration: line-through;
+  color: #9A938A;
+}
+
 @media (max-width: 960px) {
   .journal-grid { grid-template-columns: 1fr 1fr; }
 }
