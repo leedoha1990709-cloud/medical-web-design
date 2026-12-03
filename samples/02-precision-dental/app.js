@@ -759,7 +759,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Reservation Form Validation & Submit
   const resDate = document.getElementById('resDate');
-  const todayStr = new Date().toISOString().split('T')[0];
+  const nowLocal = new Date();
+  const todayStr = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}-${String(nowLocal.getDate()).padStart(2, '0')}`;
   if (resDate) resDate.min = todayStr;
 
   const resPhone = document.getElementById('resPhone');
@@ -882,6 +883,7 @@ document.addEventListener('DOMContentLoaded', () => {
     res_hint: '※ Please share brief keywords only for sensitive health info; details can be discussed in person.',
     res_agree: 'I agree to the collection/use of personal info (Required: Name, Phone / Optional: Date, Notes).',
     res_agree_view: 'View Policy', res_submit: 'Submit Reservation',
+    ft_lbl_dir: 'Chief Dentist', ft_lbl_biz: 'Business Reg. No.', ft_lbl_tel: 'Tel', ft_lbl_addr: 'Address',
     ft_notice: '※ Portfolio Sample 02 for Dental Clinics. Individual outcomes and risks (bleeding, infection, swelling) vary; please consult a specialist.',
     ft_fee: 'Non-Covered Fee Guide', ft_privacy: 'Privacy Policy',
     mbb_book: '📅 Book', mbb_kakao: '💬 KakaoTalk', mbb_tel: '📞 Call',
