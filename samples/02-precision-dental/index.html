@@ -43,7 +43,7 @@
   <div class="demo-ribbon" id="demoRibbon">
     <div class="demo-ribbon-inner">
       <span class="demo-badge">SAMPLE 02</span>
-      <span class="demo-text">본 페이지는 <strong>치과 맞춤형 웹디자인 2호 샘플</strong>입니다. 병원명·진료과목·컬러를 즉시 커스터마이징할 수 있습니다.</span>
+      <span class="demo-text" data-i18n="demo_text">본 페이지는 <strong>치과 맞춤형 웹디자인 2호 샘플</strong>입니다. 병원명·진료과목·컬러를 즉시 커스터마이징할 수 있습니다.</span>
       <button type="button" class="demo-close" id="closeRibbonBtn" aria-label="안내 닫기">✕</button>
     </div>
   </div>
@@ -112,15 +112,15 @@
 
           <div class="trust-bar">
             <div class="trust-item">
-              <strong id="kpi1Val">15년+</strong>
+              <strong id="kpi1Val" data-i18n="kpi1_val">15년+</strong>
               <span id="kpi1Label" data-i18n="kpi_1">통합치의학과 전문의 경력</span>
             </div>
             <div class="trust-item">
-              <strong id="kpi2Val">100% 정품</strong>
+              <strong id="kpi2Val" data-i18n="kpi2_val">100% 정품</strong>
               <span id="kpi2Label" data-i18n="kpi_2">정품 픽스처 · 인증서 발급</span>
             </div>
             <div class="trust-item">
-              <strong id="kpi3Val">단계별 보증</strong>
+              <strong id="kpi3Val" data-i18n="kpi3_val">단계별 보증</strong>
               <span id="kpi3Label" data-i18n="kpi_3">사후 정기 리콜 케어</span>
             </div>
           </div>
@@ -163,28 +163,28 @@
 
         <div class="wizard-card reveal">
           <div class="wizard-progress">
-            <div class="wizard-step-pill active" data-step-ind="1">1. 주요 고민</div>
-            <div class="wizard-step-pill" data-step-ind="2">2. 중요 기준</div>
-            <div class="wizard-step-pill" data-step-ind="3">3. 희망 일정</div>
+            <div class="wizard-step-pill active" data-step-ind="1" data-i18n="wiz_s1">1. 주요 고민</div>
+            <div class="wizard-step-pill" data-step-ind="2" data-i18n="wiz_s2">2. 중요 기준</div>
+            <div class="wizard-step-pill" data-step-ind="3" data-i18n="wiz_s3">3. 희망 일정</div>
           </div>
 
           <div class="wizard-body" id="wizardBody">
             <div class="wizard-pane active" data-step="1">
-              <h3>가장 고민되시는 치아·구강 증상은 무엇인가요?</h3>
+              <h3 data-i18n="wiz_q1">가장 고민되시는 치아·구강 증상은 무엇인가요?</h3>
               <div class="wizard-options">
-                <button type="button" class="wiz-opt" data-key="concern" data-val="implant">
+                <button type="button" class="wiz-opt" data-key="concern" data-val="implant" data-i18n="wiz_o1_1">
                   <strong>🦷 치아 상실 / 임플란트</strong>
                   <span>빠진 치아 회복, 흔들리는 치아 정밀 상담</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="concern" data-val="esthetic">
+                <button type="button" class="wiz-opt" data-key="concern" data-val="esthetic" data-i18n="wiz_o1_2">
                   <strong>✨ 앞니 심미 / 라미네이트</strong>
                   <span>변색, 파절, 치아 사이 공간 개선</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="concern" data-val="ortho">
+                <button type="button" class="wiz-opt" data-key="concern" data-val="ortho" data-i18n="wiz_o1_3">
                   <strong>📐 치열 불균형 / 투명교정</strong>
                   <span>티 나지 않는 디지털 투명교정 · 부분교정</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="concern" data-val="preserve">
+                <button type="button" class="wiz-opt" data-key="concern" data-val="preserve" data-i18n="wiz_o1_4">
                   <strong>🛡️ 충치 / 잇몸 / 신경치료</strong>
                   <span>시린 이, 잇몸 출혈, 자연치아 보존 치료</span>
                 </button>
@@ -192,21 +192,21 @@
             </div>
 
             <div class="wizard-pane" data-step="2">
-              <h3>진료 시 가장 중요하게 생각하시는 부분은 무엇인가요?</h3>
+              <h3 data-i18n="wiz_q2">진료 시 가장 중요하게 생각하시는 부분은 무엇인가요?</h3>
               <div class="wizard-options">
-                <button type="button" class="wiz-opt" data-key="priority" data-val="pain">
+                <button type="button" class="wiz-opt" data-key="priority" data-val="pain" data-i18n="wiz_o2_1">
                   <strong>🌿 통증 최소화 &amp; 편안함</strong>
                   <span>무통 마취 시스템 및 최소 절개 치료</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="priority" data-val="precision">
+                <button type="button" class="wiz-opt" data-key="priority" data-val="precision" data-i18n="wiz_o2_2">
                   <strong>🔬 정밀 진단 &amp; 투명한 플랜</strong>
                   <span>3D CT 데이터 기반 꼭 필요한 치료만 안내</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="priority" data-val="natural">
+                <button type="button" class="wiz-opt" data-key="priority" data-val="natural" data-i18n="wiz_o2_3">
                   <strong>💎 자연스러운 심미성</strong>
                   <span>내 치아 같은 색상과 정교한 교합 완성</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="priority" data-val="care">
+                <button type="button" class="wiz-opt" data-key="priority" data-val="care" data-i18n="wiz_o2_4">
                   <strong>📋 장기 보증 &amp; 사후관리</strong>
                   <span>정품 재료 사용 및 정기 리콜 검진</span>
                 </button>
@@ -214,21 +214,21 @@
             </div>
 
             <div class="wizard-pane" data-step="3">
-              <h3>희망하시는 내원 시기를 선택해 주세요.</h3>
+              <h3 data-i18n="wiz_q3">희망하시는 내원 시기를 선택해 주세요.</h3>
               <div class="wizard-options">
-                <button type="button" class="wiz-opt" data-key="timing" data-val="week">
+                <button type="button" class="wiz-opt" data-key="timing" data-val="week" data-i18n="wiz_o3_1">
                   <strong>이번 주 내 빠른 상담</strong>
                   <span>당일 3D 정밀 검진 및 플랜 상담</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="timing" data-val="night">
+                <button type="button" class="wiz-opt" data-key="timing" data-val="night" data-i18n="wiz_o3_2">
                   <strong>화·목 야간진료 희망</strong>
                   <span>퇴근 후 18:30 ~ 20:30 여유로운 진료</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="timing" data-val="weekend">
+                <button type="button" class="wiz-opt" data-key="timing" data-val="weekend" data-i18n="wiz_o3_3">
                   <strong>토요일 주말 진료 희망</strong>
                   <span>토요일 09:30 ~ 14:00 집중 예약</span>
                 </button>
-                <button type="button" class="wiz-opt" data-key="timing" data-val="info">
+                <button type="button" class="wiz-opt" data-key="timing" data-val="info" data-i18n="wiz_o3_4">
                   <strong>비용·기간 먼저 확인</strong>
                   <span>비급여 수가표 확인 및 예상 기간 상담</span>
                 </button>
@@ -241,8 +241,8 @@
           </div>
 
           <div class="wizard-footer">
-            <button type="button" class="btn btn-ghost btn-sm" id="wizPrevBtn" style="visibility: hidden;">← 이전 단계</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="wizResetBtn">처음부터 다시</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="wizPrevBtn" style="visibility: hidden;" data-i18n="wiz_prev">← 이전 단계</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="wizResetBtn" data-i18n="wiz_reset">처음부터 다시</button>
           </div>
         </div>
       </div>
@@ -266,9 +266,9 @@
         <div class="benchmark-grid reveal">
           <div class="bench-card">
             <p class="eyebrow">3D NAVIGATION VS CONVENTIONAL</p>
-            <h3>일반 식립 vs 3D 디지털 가이드 비교</h3>
+            <h3 data-i18n="cmp_title">일반 식립 vs 3D 디지털 가이드 비교</h3>
             <div class="compare-table-wrap">
-              <table class="compare-table">
+              <table class="compare-table" data-i18n="cmp_table">
                 <thead>
                   <tr>
                     <th>구분</th>
@@ -300,19 +300,19 @@
                 </tbody>
               </table>
             </div>
-            <p class="medical-caution">※ 모든 외과적 시술은 개인의 잇몸 뼈 상태·전신질환에 따라 출혈, 감염, 부기, 신경 감각 이상 등의 부작용이 발생할 수 있으므로 시술 전 전문의와 충분한 상담이 필요합니다.</p>
+            <p class="medical-caution" data-i18n="med_caution">※ 모든 외과적 시술은 개인의 잇몸 뼈 상태·전신질환에 따라 출혈, 감염, 부기, 신경 감각 이상 등의 부작용이 발생할 수 있으므로 시술 전 전문의와 충분한 상담이 필요합니다.</p>
           </div>
 
           <div class="bench-card warranty-card">
             <p class="eyebrow">AFTERCARE &amp; WARRANTY</p>
-            <h3>정품 인증 · 단계별 사후 보증 케어</h3>
-            <p class="warranty-desc">시술 완료 후에도 정기 리콜 검진과 정품 인증서 발급으로 장기적인 구강 건강을 함께 관리합니다.</p>
-            <ul class="warranty-list">
+            <h3 data-i18n="war_title">정품 인증 · 단계별 사후 보증 케어</h3>
+            <p class="warranty-desc" data-i18n="war_desc">시술 완료 후에도 정기 리콜 검진과 정품 인증서 발급으로 장기적인 구강 건강을 함께 관리합니다.</p>
+            <ul class="warranty-list" data-i18n="war_list">
               <li><strong>01. 정품 픽스처 인증서 발급</strong><span>사용된 임플란트 제조사·규격·시리얼 정보를 투명하게 제공합니다.</span></li>
               <li><strong>02. 맞춤형 지대주(Custom Abutment)</strong><span>잇몸 라인에 맞춘 개별 지대주로 음식물 끼임과 주위염 위험을 줄입니다.</span></li>
               <li><strong>03. 6개월 주기 정기 리콜 &amp; 교합 체크</strong><span>임플란트 주위 잇몸 검진 및 스케일링 안내로 장기 사용을 돕습니다.</span></li>
             </ul>
-            <button type="button" class="btn btn-outline btn-sm" id="openFeeBenchBtn">비급여 진료비용 · 제증명 안내 보기 →</button>
+            <button type="button" class="btn btn-outline btn-sm" id="openFeeBenchBtn" data-i18n="war_btn">비급여 진료비용 · 제증명 안내 보기 →</button>
           </div>
         </div>
       </div>
@@ -326,8 +326,8 @@
             <img src="./assets/suite-dental.jpg" alt="1인 프라이빗 치과 진료실 및 3D 구강 스캐너" />
             <div class="sterile-badge-box">
               <strong>7-STEP STERILIZATION PROTOCOL</strong>
-              <p>고압증기 멸균(Autoclave) · 초음파 세척 · 1인 1기구 개별 패킹 원칙을 철저히 준수합니다.</p>
-              <div class="sterile-chips">
+              <p data-i18n="sterile_desc">고압증기 멸균(Autoclave) · 초음파 세척 · 1인 1기구 개별 패킹 원칙을 철저히 준수합니다.</p>
+              <div class="sterile-chips" data-i18n="sterile_chips">
                 <span class="sterile-chip">01 효소 침적</span>
                 <span class="sterile-chip">02 초음파 세척</span>
                 <span class="sterile-chip">03 고압증기 멸균</span>
@@ -340,9 +340,9 @@
           <div class="digital-content reveal">
             <p class="eyebrow eyebrow-light">DIGITAL &amp; STERILE SYSTEM</p>
             <h2 class="section-title" data-i18n="digital_title">감에 의존하지 않는<br />데이터 기반 디지털 진료</h2>
-            <p class="digital-lead">고해상도 3D CT와 구강 스캐너로 잇몸 뼈의 밀도와 신경 위치를 정밀 분석한 뒤, 1인 전용 수술실·회복실 환경에서 안전하게 진료를 시작합니다.</p>
+            <p class="digital-lead" data-i18n="digital_lead">고해상도 3D CT와 구강 스캐너로 잇몸 뼈의 밀도와 신경 위치를 정밀 분석한 뒤, 1인 전용 수술실·회복실 환경에서 안전하게 진료를 시작합니다.</p>
 
-            <div class="equip-list">
+            <div class="equip-list" data-i18n="equip_list">
               <div class="equip-card">
                 <span class="equip-num">01</span>
                 <div>
@@ -383,16 +383,16 @@
         <div class="doctor-grid reveal">
           <div class="doctor-photo-wrap">
             <img src="./assets/doctor-dental.jpg" alt="아르떼 덴탈 클리닉 대표원장 강도현" />
-            <div class="doctor-badge-float">보건복지부 인증 통합치의학과 전문의</div>
+            <div class="doctor-badge-float" data-i18n="doc_badge">보건복지부 인증 통합치의학과 전문의</div>
           </div>
           <div class="doctor-info">
             <p class="eyebrow">CHIEF DENTIST</p>
-            <h2 class="section-title"><span id="directorName">강도현</span> 대표원장</h2>
-            <p class="doctor-role">보건복지부 인증 통합치의학과 전문의 · 치의학박사</p>
-            <blockquote class="doctor-quote">
+            <h2 class="section-title"><span id="directorName">강도현</span> <span data-i18n="doc_title_suffix">대표원장</span></h2>
+            <p class="doctor-role" data-i18n="doc_role">보건복지부 인증 통합치의학과 전문의 · 치의학박사</p>
+            <blockquote class="doctor-quote" data-i18n="doc_quote">
               “환자분의 소중한 자연치아를 단 하나라도 더 오래 쓰는 것이 치과의사의 본분입니다. 3D 정밀 데이터 기반의 투명한 설명으로 믿고 맡기실 수 있는 진료를 약속합니다.”
             </blockquote>
-            <ul class="doctor-creds">
+            <ul class="doctor-creds" data-i18n="doc_creds">
               <li>서울대학교 치의학대학원 졸업 · 치의학 석/박사</li>
               <li>보건복지부 인증 통합치의학과 전문의</li>
               <li>대한구강악안면임플란트학회 정회원</li>
@@ -403,8 +403,8 @@
         </div>
 
         <div class="process-wrap reveal">
-          <h3 class="process-heading">아르떼 4단계 안심 진료 프로세스</h3>
-          <div class="process-steps">
+          <h3 class="process-heading" data-i18n="proc_heading">아르떼 4단계 안심 진료 프로세스</h3>
+          <div class="process-steps" data-i18n="proc_steps">
             <div class="process-step">
               <span class="p-step-num">STEP 01</span>
               <h4>3D 정밀 검진</h4>
@@ -436,7 +436,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
           <h2 class="section-title" data-i18n="faq_title">자주 묻는 질문</h2>
-          <p class="section-sub">내원 전 환자분들이 가장 많이 궁금해하시는 내용을 정리했습니다.</p>
+          <p class="section-sub" data-i18n="faq_sub">내원 전 환자분들이 가장 많이 궁금해하시는 내용을 정리했습니다.</p>
         </div>
         <div class="faq-list reveal" id="faqList"></div>
       </div>
@@ -450,19 +450,19 @@
           <h2 class="section-title" data-i18n="loc_title">오시는 길 및 진료시간</h2>
 
           <div class="loc-block">
-            <span class="loc-label">병원 주소</span>
+            <span class="loc-label" data-i18n="loc_addr_lbl">병원 주소</span>
             <p class="loc-addr" id="clinicAddress">서울특별시 서초구 강남대로 385, 아르떼 메디컬 빌딩 5F</p>
-            <p class="loc-transit">🚇 <strong>강남역 5번 출구 도보 3분</strong> · 🚗 <strong>건물 내 무료 주차 2시간 / 발렛 지원</strong> · 🛗 엘리베이터 직통</p>
+            <p class="loc-transit" data-i18n="loc_transit">🚇 <strong>강남역 5번 출구 도보 3분</strong> · 🚗 <strong>건물 내 무료 주차 2시간 / 발렛 지원</strong> · 🛗 엘리베이터 직통</p>
             <div class="loc-btn-row">
-              <button type="button" class="btn btn-outline btn-xs" id="copyAddrBtn">📋 주소 복사</button>
-              <a href="https://map.naver.com" target="_blank" rel="noopener" class="btn btn-outline btn-xs">네이버 지도</a>
-              <a href="https://map.kakao.com" target="_blank" rel="noopener" class="btn btn-outline btn-xs">카카오맵</a>
+              <button type="button" class="btn btn-outline btn-xs" id="copyAddrBtn" data-i18n="loc_copy">📋 주소 복사</button>
+              <a href="https://map.naver.com" target="_blank" rel="noopener" class="btn btn-outline btn-xs" data-i18n="loc_naver">네이버 지도</a>
+              <a href="https://map.kakao.com" target="_blank" rel="noopener" class="btn btn-outline btn-xs" data-i18n="loc_kakao_map">카카오맵</a>
             </div>
           </div>
 
           <div class="loc-block">
-            <span class="loc-label">진료시간 안내</span>
-            <ul class="hours-list">
+            <span class="loc-label" data-i18n="loc_hours_lbl">진료시간 안내</span>
+            <ul class="hours-list" data-i18n="hours_list">
               <li><span>월 · 수 · 금</span><strong>09:30 – 18:30</strong></li>
               <li><span>화 · 목 (야간)</span><strong>09:30 – 20:30</strong></li>
               <li><span>토 요 일</span><strong>09:30 – 14:00</strong> (점심시간 없음)</li>
@@ -473,30 +473,30 @@
 
           <div class="loc-contact-row">
             <a href="tel:02-558-0000" class="btn btn-outline btn-sm" id="locPhoneBtn">📞 02-558-0000</a>
-            <button type="button" class="btn btn-kakao btn-sm" id="kakaoConsultBtn">💬 카카오톡 상담</button>
+            <button type="button" class="btn btn-kakao btn-sm" id="kakaoConsultBtn" data-i18n="btn_kakao">💬 카카오톡 상담</button>
           </div>
         </div>
 
         <div class="reservation-card reveal" id="reservation">
           <p class="eyebrow">ONLINE RESERVATION</p>
           <h2 class="section-title" data-i18n="res_title">온라인 진료 · 상담 예약</h2>
-          <p class="res-sub">예약을 남겨주시면 전담 코디네이터가 확인 후 빠르게 안내해 드립니다.</p>
+          <p class="res-sub" data-i18n="res_sub">예약을 남겨주시면 전담 코디네이터가 확인 후 빠르게 안내해 드립니다.</p>
 
           <form id="reservationForm" class="res-form" novalidate>
             <div class="form-row-2">
               <div class="form-group">
-                <label for="resName">성함 *</label>
+                <label for="resName" data-i18n="res_lbl_name">성함 *</label>
                 <input type="text" id="resName" name="name" maxlength="40" placeholder="홍길동" required />
               </div>
               <div class="form-group">
-                <label for="resPhone">연락처 *</label>
+                <label for="resPhone" data-i18n="res_lbl_phone">연락처 *</label>
                 <input type="tel" id="resPhone" name="phone" maxlength="13" placeholder="010-1234-5678" required />
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="resProgram">희망 진료 항목</label>
+                <label for="resProgram" data-i18n="res_lbl_prog">희망 진료 항목</label>
                 <select id="resProgram" name="program">
                   <option value="3D 네비게이션 임플란트">3D 네비게이션 임플란트</option>
                   <option value="심미 보철 · 라미네이트">심미 보철 · 라미네이트</option>
@@ -506,23 +506,23 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="resDate">희망 방문일 (선택)</label>
+                <label for="resDate" data-i18n="res_lbl_date">희망 방문일 (선택)</label>
                 <input type="date" id="resDate" name="date" />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="resMemo">증상 및 요청사항 (선택)</label>
+              <label for="resMemo" data-i18n="res_lbl_memo">증상 및 요청사항 (선택)</label>
               <textarea id="resMemo" name="memo" rows="3" maxlength="500" placeholder="예: 오른쪽 어금니 임플란트 상담 원합니다. 화요일 야간진료 희망합니다."></textarea>
-              <small class="form-hint">※ 질환·증상 등 민감한 건강정보는 간단한 키워드만 적어주시고 상세 내용은 내원 상담 시 말씀해 주세요.</small>
+              <small class="form-hint" data-i18n="res_hint">※ 질환·증상 등 민감한 건강정보는 간단한 키워드만 적어주시고 상세 내용은 내원 상담 시 말씀해 주세요.</small>
             </div>
 
             <div class="checkbox-row">
               <label class="checkbox-label">
                 <input type="checkbox" id="resAgree" required />
-                <span>개인정보 수집·이용(필수: 성함·연락처 / 선택: 방문일·메모)에 동의합니다.</span>
+                <span data-i18n="res_agree">개인정보 수집·이용(필수: 성함·연락처 / 선택: 방문일·메모)에 동의합니다.</span>
               </label>
-              <button type="button" class="privacy-inline-btn" id="openPrivacyModalBtn">내용 보기</button>
+              <button type="button" class="privacy-inline-btn" id="openPrivacyModalBtn" data-i18n="res_agree_view">내용 보기</button>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full" data-i18n="res_submit">진료 예약 신청하기</button>
@@ -541,13 +541,13 @@
           대표원장: <span id="footerDirector">강도현</span> | 사업자등록번호: <span id="footerBizNo">000-00-00000</span> | 대표전화: <span id="footerPhone">02-558-0000</span><br />
           주소: <span id="footerAddress">서울특별시 서초구 강남대로 385, 아르떼 메디컬 빌딩 5F</span>
         </p>
-        <p class="footer-notice">※ 본 사이트는 치과 맞춤형 웹디자인 2호 포트폴리오 샘플입니다. 모든 치료는 개인의 구강 상태에 따라 부작용(출혈·감염·부기 등)이 발생할 수 있으므로 전문의와 충분히 상담하시기 바랍니다.</p>
+        <p class="footer-notice" data-i18n="ft_notice">※ 본 사이트는 치과 맞춤형 웹디자인 2호 포트폴리오 샘플입니다. 모든 치료는 개인의 구강 상태에 따라 부작용(출혈·감염·부기 등)이 발생할 수 있으므로 전문의와 충분히 상담하시기 바랍니다.</p>
       </div>
       <div class="footer-copy">
         <div class="footer-links-row">
-          <button type="button" class="footer-link-btn" id="openFeeModalBtn">비급여 진료비용 안내</button>
+          <button type="button" class="footer-link-btn" id="openFeeModalBtn" data-i18n="ft_fee">비급여 진료비용 안내</button>
           <span class="footer-sep">·</span>
-          <button type="button" class="footer-link-btn" id="openPrivacyFooterBtn">개인정보처리방침</button>
+          <button type="button" class="footer-link-btn" id="openPrivacyFooterBtn" data-i18n="ft_privacy">개인정보처리방침</button>
         </div>
         <span>© 2026 ARTE DENTAL CLINIC. All rights reserved.</span>
       </div>
@@ -556,9 +556,9 @@
 
   <!-- Mobile Bottom Sticky CTA -->
   <div class="mobile-bottom-bar">
-    <a href="#reservation" class="mbb-btn mbb-primary">📅 예약하기</a>
-    <button type="button" class="mbb-btn mbb-kakao" id="mbbKakaoBtn">💬 카톡상담</button>
-    <a href="tel:02-558-0000" class="mbb-btn mbb-tel" id="mbbTelBtn">📞 전화연결</a>
+    <a href="#reservation" class="mbb-btn mbb-primary" data-i18n="mbb_book">📅 예약하기</a>
+    <button type="button" class="mbb-btn mbb-kakao" id="mbbKakaoBtn" data-i18n="mbb_kakao">💬 카톡상담</button>
+    <a href="tel:02-558-0000" class="mbb-btn mbb-tel" id="mbbTelBtn" data-i18n="mbb_tel">📞 전화연결</a>
   </div>
 
   <!-- Local-Only Command Dock -->
@@ -654,7 +654,7 @@
       <p class="modal-desc" id="centerModalDesc"></p>
       <ul class="modal-points" id="centerModalPoints"></ul>
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary btn-full" id="centerModalBookBtn">이 진료로 상담 예약하기</button>
+        <button type="button" class="btn btn-primary btn-full" id="centerModalBookBtn" data-i18n="modal_book_btn">이 진료로 상담 예약하기</button>
       </div>
     </div>
   </div>
@@ -664,21 +664,21 @@
     <div class="modal-card modal-card-wide">
       <button type="button" class="modal-close" id="feeCloseBtn" aria-label="창 닫기">✕</button>
       <p class="modal-eyebrow">MEDICAL LAW ART. 45</p>
-      <h3 class="modal-title" id="feeModalTitle">비급여 진료비용 및 제증명 수수료 안내 (샘플)</h3>
-      <p class="modal-desc">고지 기준일: <strong>2026.12.01 기준</strong> · 의료법 제45조에 따른 비급여 고지 샘플이며, 실제 납품 시 치과별 수가표로 교체됩니다.</p>
+      <h3 class="modal-title" id="feeModalTitle" data-i18n="fee_title">비급여 진료비용 및 제증명 수수료 안내 (샘플)</h3>
+      <p class="modal-desc" data-i18n="fee_desc">고지 기준일: <strong>2026.12.01 기준</strong> · 의료법 제45조에 따른 비급여 고지 샘플이며, 실제 납품 시 치과별 수가표로 교체됩니다.</p>
       <div class="fee-controls">
         <div class="fee-tabs" id="feeTabs" role="tablist">
-          <button type="button" class="fee-tab active" role="tab" aria-selected="true" data-cat="all">전체</button>
-          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="implant">임플란트</button>
-          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="prosthetic">보철·심미</button>
-          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="ortho">치아교정</button>
-          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="cert">미백·제증명</button>
+          <button type="button" class="fee-tab active" role="tab" aria-selected="true" data-cat="all" data-i18n="fee_tab_all">전체</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="implant" data-i18n="fee_tab_imp">임플란트</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="prosthetic" data-i18n="fee_tab_pros">보철·심미</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="ortho" data-i18n="fee_tab_ortho">치아교정</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="cert" data-i18n="fee_tab_cert">미백·제증명</button>
         </div>
         <input type="search" id="feeSearchInput" class="fee-search" placeholder="시술명·구분·단위 검색" aria-label="비급여 항목 검색" />
       </div>
       <div class="fee-table-wrap">
         <table class="fee-table">
-          <thead>
+          <thead data-i18n="fee_thead">
             <tr>
               <th>구분</th>
               <th>진료 항목명</th>
@@ -698,8 +698,8 @@
     <div class="modal-card modal-card-wide">
       <button type="button" class="modal-close" id="privacyCloseBtn" aria-label="창 닫기">✕</button>
       <p class="modal-eyebrow">PRIVACY POLICY</p>
-      <h3 class="modal-title" id="privacyModalTitle">개인정보 수집·이용 동의 및 처리방침</h3>
-      <div class="privacy-modal-body">
+      <h3 class="modal-title" id="privacyModalTitle" data-i18n="priv_title">개인정보 수집·이용 동의 및 처리방침</h3>
+      <div class="privacy-modal-body" data-i18n="priv_body">
         <p><strong>1. 수집하는 개인정보 항목 (필수/선택 구분)</strong><br />[필수] 성함, 연락처(휴대전화번호), 희망 진료 항목<br />[선택] 희망 방문일, 증상 및 요청사항 메모</p>
         <p><strong>2. 수집 및 이용 목적</strong><br />치과 진료 및 상담 예약 접수, 예약 일정 안내 및 본인 확인, 고객 문의 응대</p>
         <p><strong>3. 보유 및 이용 기간</strong><br />상담 및 예약 안내 목적 달성 후 지체 없이 파기하며, 관련 법령(의료법 등)에 따라 보존이 필요한 경우 해당 기간 동안 안전하게 보관합니다. (미내원 단순 문의는 6개월 후 파기)</p>
