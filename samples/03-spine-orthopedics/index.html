@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모션 밸런스 정형외과의원 | MOTION BALANCE ORTHOPEDICS — 비수술 척추·관절·도수</title>
+  <meta name="description" content="정형외과 전문의 대표원장 직접 진료. 비수술 척추·관절 통증 치료, C-arm 영상 유도 주사, 체외충격파(ESWT), 1:1 도수·운동재활." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="모션 밸런스 정형외과의원 · MOTION BALANCE ORTHOPEDICS" />
+  <meta property="og:description" content="수술 전 비수술 우선 원칙. 정확한 영상 진단과 1:1 맞춤 도수·재활로 건강한 움직임을 되찾아 드립니다." />
+  <meta property="og:image" content="./assets/hero-ortho.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314362B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23A7F3D0' font-family='sans-serif' font-size='25' font-weight='700'%3EMB%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "모션 밸런스 정형외과의원 (MOTION BALANCE ORTHOPEDICS)",
+    "description": "비수술 척추·관절 통증, C-arm 영상 유도 주사, 체외충격파, 1:1 도수·재활 치료",
+    "telephone": "02-562-0000",
+    "medicalSpecialty": ["Orthopedic", "PhysicalMedicine", "PainMedicine"],
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Friday"], "opens": "09:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "09:00", "closes": "20:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "서울특별시 송파구 올림픽로 310, 밸런스 메디컬 센터 3F",
+      "addressLocality": "서울특별시",
+      "addressCountry": "KR"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-ribbon" id="demoRibbon">
+    <div class="demo-ribbon-inner">
+      <span class="demo-badge">SAMPLE 03</span>
+      <span class="demo-text" data-i18n="demo_text">본 페이지는 <strong>정형외과·통증의학과 맞춤형 3호 샘플</strong>입니다. 병원명·진료항목·컬러를 즉시 커스터마이징할 수 있습니다.</span>
+      <button type="button" class="demo-close" id="closeRibbonBtn" aria-label="안내 닫기">✕</button>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="모션 밸런스 정형외과 홈">
+        <span class="brand-mark">MB</span>
+        <span class="brand-text">
+          <strong class="brand-ko" id="brandKo">모션 밸런스 정형외과</strong>
+          <small class="brand-en" id="brandEn">MOTION BALANCE ORTHOPEDICS</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#paincheck" data-i18n="nav_diag">통증 부위 체크</a>
+        <a href="#clinics" data-i18n="nav_clinics">비수술 클리닉</a>
+        <a href="#equipment" data-i18n="nav_equip">진단·재활 장비</a>
+        <a href="#doctor" data-i18n="nav_doctor">의료진</a>
+        <a href="#location" data-i18n="nav_location">오시는 길</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-fee-btn" id="openFeeHeaderBtn" data-i18n="nav_fee">비급여 안내</button>
+        <div class="lang-switch" role="group" aria-label="언어 전환">
+          <button type="button" class="lang-btn active" data-lang="ko">KR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="tel:02-562-0000" class="header-phone" id="headerPhone">02-562-0000</a>
+        <a href="#reservation" class="btn btn-primary btn-sm header-reserve-btn" data-i18n="nav_reserve">진료 예약</a>
+        <button type="button" class="dock-toggle-btn local-only" id="openDockBtn" title="로컬 관제실 열기">🧭 관제실</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#paincheck" class="mobile-nav-link" data-i18n="nav_diag">통증 부위 체크</a>
+      <a href="#clinics" class="mobile-nav-link" data-i18n="nav_clinics">비수술 클리닉</a>
+      <a href="#equipment" class="mobile-nav-link" data-i18n="nav_equip">진단·재활 장비</a>
+      <a href="#doctor" class="mobile-nav-link" data-i18n="nav_doctor">의료진</a>
+      <a href="#location" class="mobile-nav-link" data-i18n="nav_location">오시는 길</a>
+      <button type="button" class="mobile-nav-link mobile-fee-btn" id="openFeeDrawerBtn" data-i18n="nav_fee">비급여 진료비용 안내</button>
+      <a href="#reservation" class="btn btn-primary btn-full mobile-drawer-cta" data-i18n="nav_reserve">진료 예약</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">NON-SURGICAL SPINE &amp; JOINT CENTER</p>
+          <h1 class="hero-title" id="heroTitle" data-i18n="hero_title">
+            수술을 서두르기 전에,<br />
+            <span class="accent-text">비수술 정밀 진단·도수재활</span>로<br />통증의 원인을 먼저 찾습니다
+          </h1>
+          <p class="hero-desc" id="heroDesc" data-i18n="hero_desc">
+            정형외과 전문의의 정밀 영상(초음파·C-arm) 진단과 1:1 전담 도수치료, 체외충격파(ESWT)를 결합해 일상으로의 건강한 복귀를 돕습니다.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#paincheck" class="btn btn-primary" data-i18n="hero_cta_diag">30초 통증 부위 체크</a>
+            <a href="#reservation" class="btn btn-outline" data-i18n="hero_cta_res">진료·도수 예약하기</a>
+          </div>
+
+          <div class="trust-bar">
+            <div class="trust-item">
+              <strong data-i18n="kpi1_val">비수술 우선</strong>
+              <span data-i18n="kpi1_lbl">정밀 영상 기반 원인 치료</span>
+            </div>
+            <div class="trust-item">
+              <strong data-i18n="kpi2_val">1:1 전담실</strong>
+              <span data-i18n="kpi2_lbl">프라이빗 도수·운동재활</span>
+            </div>
+            <div class="trust-item">
+              <strong data-i18n="kpi3_val">화·목 야간</strong>
+              <span data-i18n="kpi3_lbl">직장인 20:30 야간진료</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="hero-image-frame">
+            <img src="./assets/hero-ortho.jpg" alt="모션 밸런스 정형외과의원 웜스톤 로비 및 재활 공간" />
+            <div class="hero-floating-card">
+              <span class="floating-dot"></span>
+              <div>
+                <strong data-i18n="hero_float_title">비수술 척추·관절 · 1:1 도수재활</strong>
+                <small data-i18n="hero_float_sub">잠실역 8번 출구 도보 2분 · 건물 무료 주차 2시간</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30s Pain-Zone Check Wizard -->
+    <section class="section section-stone" id="paincheck">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">30-SECOND PAIN CHECK</p>
+          <h2 class="section-title" data-i18n="diag_title">30초 내 통증 부위 자가체크</h2>
+          <p class="section-sub" data-i18n="diag_sub">불편한 부위와 통증 양상, 희망 일정을 선택하시면 적합한 비수술 클리닉과 예약 안내를 연결해 드립니다.</p>
+        </div>
+
+        <div class="wizard-card reveal">
+          <div class="wizard-progress">
+            <div class="wizard-step-pill active" data-step-ind="1" data-i18n="wiz_s1">1. 통증 부위</div>
+            <div class="wizard-step-pill" data-step-ind="2" data-i18n="wiz_s2">2. 증상 양상</div>
+            <div class="wizard-step-pill" data-step-ind="3" data-i18n="wiz_s3">3. 희망 일정</div>
+          </div>
+
+          <div class="wizard-body">
+            <div class="wizard-pane active" data-step="1">
+              <h3 data-i18n="wiz_q1">가장 불편하시거나 통증이 있는 부위는 어디인가요?</h3>
+              <div class="wizard-options">
+                <button type="button" class="wiz-opt" data-key="part" data-val="neck" data-i18n="wiz_o1_1">
+                  <strong>🧍 목 · 어깨 · 견갑골</strong>
+                  <span>거북목, 목 디스크 의심, 오십견·회전근개</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="part" data-val="back" data-i18n="wiz_o1_2">
+                  <strong>🦴 허리 · 골반 · 엉치</strong>
+                  <span>요통, 허리 디스크, 다리 저림, 골반 불균형</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="part" data-val="knee" data-i18n="wiz_o1_3">
+                  <strong>🦵 무릎 · 발목 · 족저</strong>
+                  <span>계단 통증, 연골 손상, 발목 염좌, 족저근막염</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="part" data-val="arm" data-i18n="wiz_o1_4">
+                  <strong>💪 팔꿈치 · 손목 · 스포츠</strong>
+                  <span>테니스·골프 엘보, 손목터널, 교통사고 후유증</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wizard-pane" data-step="2">
+              <h3 data-i18n="wiz_q2">현재 통증이나 불편감의 양상은 어떤가요?</h3>
+              <div class="wizard-options">
+                <button type="button" class="wiz-opt" data-key="symptom" data-val="acute" data-i18n="wiz_o2_1">
+                  <strong>⚡ 갑작스러운 급성 통증</strong>
+                  <span>최근 삐끗하거나 움직이기 힘든 찌릿한 통증</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="symptom" data-val="chronic" data-i18n="wiz_o2_2">
+                  <strong>🔄 3개월 이상 만성 뻐근함</strong>
+                  <span>오래 앉아 있거나 아침마다 묵직하고 결리는 느낌</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="symptom" data-val="numb" data-i18n="wiz_o2_3">
+                  <strong>🌀 팔·다리 저림 및 방사통</strong>
+                  <span>신경 압박이 의심되는 당김·저림 동반</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="symptom" data-val="posture" data-i18n="wiz_o2_4">
+                  <strong>📐 체형 불균형 · 재활 관리</strong>
+                  <span>어깨 높이 차이, 골반 틀어짐, 스포츠 후 재활</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wizard-pane" data-step="3">
+              <h3 data-i18n="wiz_q3">희망하시는 내원 시기를 선택해 주세요.</h3>
+              <div class="wizard-options">
+                <button type="button" class="wiz-opt" data-key="timing" data-val="today" data-i18n="wiz_o3_1">
+                  <strong>금주 내 빠른 진료·검사</strong>
+                  <span>X-ray·초음파 정밀 확인 및 당일 치료 상담</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="timing" data-val="night" data-i18n="wiz_o3_2">
+                  <strong>화·목 야간진료 희망</strong>
+                  <span>퇴근 후 18:30 ~ 20:30 도수·통증 집중</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="timing" data-val="weekend" data-i18n="wiz_o3_3">
+                  <strong>토요일 오전 진료 희망</strong>
+                  <span>토요일 09:00 ~ 14:00 점심시간 없이 진료</span>
+                </button>
+                <button type="button" class="wiz-opt" data-key="timing" data-val="info" data-i18n="wiz_o3_4">
+                  <strong>비급여 비용 먼저 확인</strong>
+                  <span>도수·체외충격파·주사 비급여 수가 확인</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wizard-pane" data-step="result">
+              <div class="wizard-result-box" id="wizardResultBox"></div>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn btn-ghost btn-sm" id="wizPrevBtn" style="visibility: hidden;" data-i18n="wiz_prev">← 이전 단계</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="wizResetBtn" data-i18n="wiz_reset">처음부터 다시</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-Surgical Spine & Joint Clinics -->
+    <section class="section" id="clinics">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">SPECIALIZED NON-SURGICAL CLINICS</p>
+          <h2 class="section-title" data-i18n="clinics_title">비수술 척추·관절 4대 클리닉</h2>
+          <p class="section-sub" data-i18n="clinics_sub">영상 정밀 진단부터 주사 치료, 1:1 도수·운동재활까지 단계적으로 연결합니다.</p>
+        </div>
+
+        <div class="signature-card reveal" id="signatureClinicCard"></div>
+        <div class="clinics-grid reveal" id="clinicsGrid"></div>
+
+        <p class="medical-caution reveal" data-i18n="med_caution">※ 신경차단술·프롤로 주사 및 도수·체외충격파 치료는 개인의 증상과 기저질환에 따라 일시적 통증, 멍, 출혈, 감염 등의 부작용이 발생할 수 있으므로 전문의 진료 후 결정하시기 바랍니다.</p>
+      </div>
+    </section>
+
+    <!-- Diagnostic & Rehab Equipment -->
+    <section class="section section-forest" id="equipment">
+      <div class="container">
+        <div class="equip-split">
+          <div class="equip-media reveal">
+            <img src="./assets/rehab-ortho.jpg" alt="1인 프라이빗 도수치료 및 체외충격파 재활실" />
+            <div class="rehab-badge-box">
+              <strong>PRIVATE REHAB SUITE</strong>
+              <p data-i18n="rehab_desc">독립된 1인 도수치료실과 최신 영상·충격파 장비로 편안하고 위생적인 재활 환경을 제공합니다.</p>
+            </div>
+          </div>
+
+          <div class="equip-content reveal">
+            <p class="eyebrow eyebrow-light">DIAGNOSTIC &amp; REHAB SYSTEM</p>
+            <h2 class="section-title" data-i18n="equip_title">보이는 진단으로<br />정확한 부위에만 치료합니다</h2>
+            <p class="equip-lead" data-i18n="equip_lead">실시간 영상 증폭 장치(C-arm)와 고해상도 근골격 초음파를 활용해 병변 위치를 정확히 확인한 뒤 치료합니다.</p>
+
+            <div class="equip-list" data-i18n="equip_list">
+              <div class="equip-card">
+                <span class="equip-num">01</span>
+                <div>
+                  <h3>C-arm 실시간 영상 유도 치료</h3>
+                  <p>척추 신경 주변 염증 부위를 실시간 투시 영상으로 확인하며 정밀 주사 치료를 시행합니다.</p>
+                </div>
+              </div>
+              <div class="equip-card">
+                <span class="equip-num">02</span>
+                <div>
+                  <h3>고해상도 근골격계 초음파</h3>
+                  <p>방사선 노출 없이 인대·힘줄·근육의 미세 파열과 염증을 실시간으로 정밀 진단합니다.</p>
+                </div>
+              </div>
+              <div class="equip-card">
+                <span class="equip-num">03</span>
+                <div>
+                  <h3>집중형·방사형 체외충격파(ESWT)</h3>
+                  <p>어깨 석회·테니스 엘보·족저근막염 등 만성 힘줄 병변의 회복을 돕는 비침습 치료입니다.</p>
+                </div>
+              </div>
+              <div class="equip-card">
+                <span class="equip-num">04</span>
+                <div>
+                  <h3>1:1 맞춤 도수 · 슬링 운동재활</h3>
+                  <p>국가면허 물리치료사가 근막 이완, 관절 가동술, 코어 안정화 운동을 단계별로 지도합니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chief Doctor & 4-Step Care Process -->
+    <section class="section" id="doctor">
+      <div class="container">
+        <div class="doctor-grid reveal">
+          <div class="doctor-photo-wrap">
+            <img src="./assets/doctor-ortho.jpg" alt="모션 밸런스 정형외과의원 대표원장 한지훈" />
+            <div class="doctor-badge-float" data-i18n="doc_badge">보건복지부 인증 정형외과 전문의</div>
+          </div>
+          <div class="doctor-info">
+            <p class="eyebrow">CHIEF ORTHOPEDIC SURGEON</p>
+            <h2 class="section-title"><span id="directorName">한지훈</span> <span data-i18n="doc_title_suffix">대표원장</span></h2>
+            <p class="doctor-role" data-i18n="doc_role">정형외과 전문의 · 의학석사 · 척추·관절 비수술 중점</p>
+            <blockquote class="doctor-quote" data-i18n="doc_quote">
+              “영상 사진만 보고 무조건 수술을 권하지 않습니다. 환자분의 직업·생활 습관까지 함께 살피며 비수술 치료와 재활로 회복할 수 있는 최선의 길을 먼저 찾겠습니다.”
+            </blockquote>
+            <ul class="doctor-creds" data-i18n="doc_creds">
+              <li>연세대학교 의과대학 졸업 · 세브란스병원 정형외과 전문의 수료</li>
+              <li>대한정형외과학회 · 대한척추외과학회 정회원</li>
+              <li>대한근골격초음파학회 · 대한통증연구학회 정회원</li>
+              <li>물리치료사 1:1 전담 도수·운동재활 프로토콜 총괄</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-wrap reveal">
+          <h3 class="process-heading" data-i18n="proc_heading">모션 밸런스 4단계 회복 프로세스</h3>
+          <div class="process-steps" data-i18n="proc_steps">
+            <div class="process-step">
+              <span class="p-step-num">STEP 01</span>
+              <h4>정밀 영상 검진</h4>
+              <p>X-ray·근골격 초음파로 뼈·인대·신경 상태를 확인합니다.</p>
+            </div>
+            <div class="process-step">
+              <span class="p-step-num">STEP 02</span>
+              <h4>원인 설명·플랜</h4>
+              <p>통증의 근본 원인을 설명하고 비수술 맞춤 치료를 설계합니다.</p>
+            </div>
+            <div class="process-step">
+              <span class="p-step-num">STEP 03</span>
+              <h4>통증 완화 치료</h4>
+              <p>영상 유도 주사·체외충격파·물리치료로 급성 통증을 다스립니다.</p>
+            </div>
+            <div class="process-step">
+              <span class="p-step-num">STEP 04</span>
+              <h4>1:1 도수·재발 예방</h4>
+              <p>체형 교정 도수와 생활 운동 코칭으로 재발 방지를 돕습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-stone" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 class="section-title" data-i18n="faq_title">자주 묻는 질문</h2>
+          <p class="section-sub" data-i18n="faq_sub">도수치료, 주사치료, 실손보험 및 내원 전 궁금하신 사항을 정리했습니다.</p>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Location & Online Reservation -->
+    <section class="section" id="location">
+      <div class="container booking-grid">
+        <div class="location-card reveal">
+          <p class="eyebrow">LOCATION &amp; HOURS</p>
+          <h2 class="section-title" data-i18n="loc_title">오시는 길 및 진료시간</h2>
+
+          <div class="loc-block">
+            <span class="loc-label" data-i18n="loc_addr_lbl">병원 주소</span>
+            <p class="loc-addr" id="clinicAddress">서울특별시 송파구 올림픽로 310, 밸런스 메디컬 센터 3F</p>
+            <p class="loc-transit" data-i18n="loc_transit">🚇 <strong>잠실역 8번 출구 도보 2분</strong> · 🚗 <strong>건물 내 무료 주차 2시간</strong> · ♿ 휠체어 엘리베이터 완비</p>
+            <div class="loc-btn-row">
+              <button type="button" class="btn btn-outline btn-xs" id="copyAddrBtn" data-i18n="loc_copy">📋 주소 복사</button>
+              <a href="https://map.naver.com" target="_blank" rel="noopener" class="btn btn-outline btn-xs" data-i18n="loc_naver">네이버 지도</a>
+              <a href="https://map.kakao.com" target="_blank" rel="noopener" class="btn btn-outline btn-xs" data-i18n="loc_kakao_map">카카오맵</a>
+            </div>
+          </div>
+
+          <div class="loc-block">
+            <span class="loc-label" data-i18n="loc_hours_lbl">진료시간 안내</span>
+            <ul class="hours-list" data-i18n="hours_list">
+              <li><span>월 · 수 · 금</span><strong>09:00 – 19:00</strong></li>
+              <li><span>화 · 목 (야간)</span><strong>09:00 – 20:30</strong></li>
+              <li><span>토 요 일</span><strong>09:00 – 14:00</strong> (점심시간 없음)</li>
+              <li><span>점심시간</span><strong>13:00 – 14:00</strong></li>
+              <li class="closed"><span>일요일 · 공휴일</span><strong>휴진</strong></li>
+            </ul>
+          </div>
+
+          <div class="loc-contact-row">
+            <a href="tel:02-562-0000" class="btn btn-outline btn-sm" id="locPhoneBtn">📞 02-562-0000</a>
+            <button type="button" class="btn btn-kakao btn-sm" id="kakaoConsultBtn" data-i18n="btn_kakao">💬 카카오톡 상담</button>
+          </div>
+        </div>
+
+        <div class="reservation-card reveal" id="reservation">
+          <p class="eyebrow">ONLINE RESERVATION</p>
+          <h2 class="section-title" data-i18n="res_title">온라인 진료 · 도수 예약</h2>
+          <p class="res-sub" data-i18n="res_sub">예약을 남겨주시면 전담 안내팀이 확인 후 빠르게 일정을 확정해 드립니다.</p>
+
+          <form id="reservationForm" class="res-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="resName" data-i18n="res_lbl_name">성함 *</label>
+                <input type="text" id="resName" name="name" maxlength="40" placeholder="홍길동" required />
+              </div>
+              <div class="form-group">
+                <label for="resPhone" data-i18n="res_lbl_phone">연락처 *</label>
+                <input type="tel" id="resPhone" name="phone" maxlength="13" placeholder="010-1234-5678" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="resProgram" data-i18n="res_lbl_prog">희망 진료 클리닉</label>
+                <select id="resProgram" name="program">
+                  <option value="비수술 척추 클리닉 (C-arm/신경치료)">비수술 척추 클리닉 (C-arm/신경치료)</option>
+                  <option value="1:1 도수 · 운동재활 센터">1:1 도수 · 운동재활 센터</option>
+                  <option value="관절 · 체외충격파(ESWT) 클리닉">관절 · 체외충격파(ESWT) 클리닉</option>
+                  <option value="스포츠 손상 · 교통사고 클리닉">스포츠 손상 · 교통사고 클리닉</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resDate" data-i18n="res_lbl_date">희망 방문일 (선택)</label>
+                <input type="date" id="resDate" name="date" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="resMemo" data-i18n="res_lbl_memo">통증 부위 및 요청사항 (선택)</label>
+              <textarea id="resMemo" name="memo" rows="3" maxlength="500" placeholder="예: 목·어깨 결림으로 도수치료 상담 원합니다. 화요일 야간진료 희망합니다."></textarea>
+              <small class="form-hint" data-i18n="res_hint">※ 민감한 건강정보는 간단한 키워드만 적어주시고 상세 내용은 내원 상담 시 말씀해 주세요.</small>
+            </div>
+
+            <div class="checkbox-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="resAgree" required />
+                <span data-i18n="res_agree">개인정보 수집·이용(필수: 성함·연락처 / 선택: 방문일·메모)에 동의합니다.</span>
+              </label>
+              <button type="button" class="privacy-inline-btn" id="openPrivacyModalBtn" data-i18n="res_agree_view">내용 보기</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="res_submit">진료 예약 신청하기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand" id="footerBrand">모션 밸런스 정형외과의원 · MOTION BALANCE ORTHOPEDICS</strong>
+        <p class="footer-meta">
+          <span data-i18n="ft_lbl_dir">대표원장</span>: <span id="footerDirector">한지훈</span> | <span data-i18n="ft_lbl_biz">사업자등록번호</span>: <span id="footerBizNo">000-00-00000</span> | <span data-i18n="ft_lbl_tel">대표전화</span>: <span id="footerPhone">02-562-0000</span><br />
+          <span data-i18n="ft_lbl_addr">주소</span>: <span id="footerAddress">서울특별시 송파구 올림픽로 310, 밸런스 메디컬 센터 3F</span>
+        </p>
+        <p class="footer-notice" data-i18n="ft_notice">※ 본 사이트는 정형외과 맞춤형 웹디자인 3호 포트폴리오 샘플입니다. 시술 전 반드시 전문의와 충분한 상담을 진행하시기 바랍니다.</p>
+      </div>
+      <div class="footer-copy">
+        <div class="footer-links-row">
+          <button type="button" class="footer-link-btn" id="openFeeModalBtn" data-i18n="ft_fee">비급여 진료비용 안내</button>
+          <span class="footer-sep">·</span>
+          <button type="button" class="footer-link-btn" id="openPrivacyFooterBtn" data-i18n="ft_privacy">개인정보처리방침</button>
+        </div>
+        <span>© 2026 MOTION BALANCE ORTHOPEDICS. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bottom-bar">
+    <a href="#reservation" class="mbb-btn mbb-primary" data-i18n="mbb_book">📅 예약하기</a>
+    <button type="button" class="mbb-btn mbb-kakao" id="mbbKakaoBtn" data-i18n="mbb_kakao">💬 카톡상담</button>
+    <a href="tel:02-562-0000" class="mbb-btn mbb-tel" id="mbbTelBtn" data-i18n="mbb_tel">📞 전화연결</a>
+  </div>
+
+  <!-- Local-Only Command Dock -->
+  <aside class="command-dock local-only" id="commandDock" aria-label="로컬 전용 관제실">
+    <div class="cd-header">
+      <div>
+        <span class="cd-tag">LOCAL WORKBENCH</span>
+        <h3>🧭 3호 샘플 관제실</h3>
+      </div>
+      <button type="button" class="cd-close" id="closeDockBtn" aria-label="관제실 닫기">✕</button>
+    </div>
+
+    <div class="cd-tabs" role="tablist">
+      <button type="button" class="cd-tab active" role="tab" aria-selected="true" data-tab="editor">문구·컬러 수정</button>
+      <button type="button" class="cd-tab" role="tab" aria-selected="false" data-tab="team">에이전트 현황</button>
+      <button type="button" class="cd-tab" role="tab" aria-selected="false" data-tab="checklist">납품 체크</button>
+    </div>
+
+    <div class="cd-body">
+      <div class="cd-pane active" id="cdPaneEditor">
+        <div class="cd-form-group">
+          <label for="editBrandKo">병원명 (국문)</label>
+          <input type="text" id="editBrandKo" value="모션 밸런스 정형외과" />
+        </div>
+        <div class="cd-form-group">
+          <label for="editBrandEn">병원명 (영문)</label>
+          <input type="text" id="editBrandEn" value="MOTION BALANCE ORTHOPEDICS" />
+        </div>
+        <div class="cd-form-group">
+          <label for="editPhone">대표 전화번호</label>
+          <input type="text" id="editPhone" value="02-562-0000" />
+        </div>
+        <div class="cd-form-group">
+          <label for="editDirector">대표원장명</label>
+          <input type="text" id="editDirector" value="한지훈" />
+        </div>
+        <div class="cd-form-group">
+          <label for="editBizNo">사업자등록번호</label>
+          <input type="text" id="editBizNo" value="000-00-00000" />
+        </div>
+        <div class="cd-form-group">
+          <label for="editAddress">병원 주소</label>
+          <input type="text" id="editAddress" value="서울특별시 송파구 올림픽로 310, 밸런스 메디컬 센터 3F" />
+        </div>
+        <div class="cd-form-group">
+          <label for="editKakaoUrl">카카오톡 채널 URL</label>
+          <input type="url" id="editKakaoUrl" placeholder="https://pf.kakao.com/_xxxxx" />
+        </div>
+        <div class="cd-form-group">
+          <label>포인트 컬러 프리셋</label>
+          <div class="cd-color-swatches">
+            <button type="button" class="swatch active" data-accent="#1E6F5C" data-forest="#14362B" style="background:#1E6F5C" title="포레스트 세이지 (기본)"></button>
+            <button type="button" class="swatch" data-accent="#2A6F97" data-forest="#132A3E" style="background:#2A6F97" title="슬레이트 블루"></button>
+            <button type="button" class="swatch" data-accent="#7C5E3C" data-forest="#2E2419" style="background:#7C5E3C" title="웜 어스"></button>
+            <button type="button" class="swatch" data-accent="#3F6212" data-forest="#1A2E05" style="background:#3F6212" title="올리브 그린"></button>
+          </div>
+        </div>
+        <div class="cd-btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="saveCustomBtn">적용 및 저장</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetCustomBtn">초기화</button>
+        </div>
+      </div>
+
+      <div class="cd-pane" id="cdPaneTeam">
+        <ul class="cd-team-list">
+          <li><strong>📋 기획·벤치마킹</strong><span>정형외과 비수술·도수 IA &amp; 의료법</span></li>
+          <li><strong>🎨 UI·모션</strong><span>딥그린·웜스톤 반응형 시안</span></li>
+          <li><strong>⚙️ 서버·기능</strong><span>통증체크·수가표·예약·KR/EN 연동</span></li>
+          <li><strong>🛡️ 검수·보안</strong><span>포커스트랩·개인정보·CSP 헤더</span></li>
+        </ul>
+      </div>
+
+      <div class="cd-pane" id="cdPaneChecklist">
+        <div class="cd-handoff-box">
+          <strong>📦 정형외과 외주 납품 전 체크</strong>
+          <label class="cd-check-item"><input type="checkbox" class="handoff-chk" /> <span>실제 병원명·대표원장·사업자번호 반영</span></label>
+          <label class="cd-check-item"><input type="checkbox" class="handoff-chk" /> <span>카카오톡 채널 &amp; 네이버 예약 URL 연결</span></label>
+          <label class="cd-check-item"><input type="checkbox" class="handoff-chk" /> <span>비급여 수가표(도수·충격파·주사·제증명) 교체</span></label>
+          <label class="cd-check-item"><input type="checkbox" class="handoff-chk" /> <span>모바일 390px 및 예약 폼 테스트 완료</span></label>
+          <label class="cd-check-item"><input type="checkbox" class="handoff-chk" /> <span>커스텀 도메인 &amp; HTTPS(SSL) 배포</span></label>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Clinic Detail Modal -->
+  <div class="modal-backdrop" id="clinicModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="clinicModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="clinicModalCloseBtn" aria-label="창 닫기">✕</button>
+      <p class="modal-eyebrow" id="clinicModalEyebrow"></p>
+      <h3 class="modal-title" id="clinicModalTitle"></h3>
+      <p class="modal-desc" id="clinicModalDesc"></p>
+      <ul class="modal-points" id="clinicModalPoints"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-full" id="clinicModalBookBtn" data-i18n="modal_book_btn">이 클리닉으로 상담 예약하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Covered Fee Modal -->
+  <div class="modal-backdrop" id="feeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="feeModalTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" id="feeCloseBtn" aria-label="창 닫기">✕</button>
+      <p class="modal-eyebrow">MEDICAL LAW ART. 45</p>
+      <h3 class="modal-title" id="feeModalTitle" data-i18n="fee_title">비급여 진료비용 및 제증명 수수료 안내 (샘플)</h3>
+      <p class="modal-desc" data-i18n="fee_desc">고지 기준일: <strong>2026.12.01 기준</strong> · 의료법 제45조에 따른 비급여 고지 샘플이며, 실제 납품 시 병원별 수가표로 교체됩니다.</p>
+      <div class="fee-controls">
+        <div class="fee-tabs" id="feeTabs" role="tablist">
+          <button type="button" class="fee-tab active" role="tab" aria-selected="true" data-cat="all" data-i18n="fee_tab_all">전체</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="manual" data-i18n="fee_tab_manual">도수·운동재활</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="eswt" data-i18n="fee_tab_eswt">체외충격파</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="injection" data-i18n="fee_tab_inj">비급여 주사</button>
+          <button type="button" class="fee-tab" role="tab" aria-selected="false" data-cat="cert" data-i18n="fee_tab_cert">제증명</button>
+        </div>
+        <input type="search" id="feeSearchInput" class="fee-search" placeholder="항목명·구분·단위 검색" aria-label="비급여 항목 검색" />
+      </div>
+      <div class="fee-table-wrap">
+        <table class="fee-table">
+          <thead data-i18n="fee_thead">
+            <tr>
+              <th>구분</th>
+              <th>진료 항목명</th>
+              <th>단위/시간</th>
+              <th>비용(원)</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="feeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" id="privacyCloseBtn" aria-label="창 닫기">✕</button>
+      <p class="modal-eyebrow">PRIVACY POLICY</p>
+      <h3 class="modal-title" id="privacyModalTitle" data-i18n="priv_title">개인정보 수집·이용 동의 및 처리방침</h3>
+      <div class="privacy-modal-body" data-i18n="priv_body">
+        <p><strong>1. 수집하는 개인정보 항목 (필수/선택 구분)</strong><br />[필수] 성함, 연락처(휴대전화번호), 희망 진료 클리닉<br />[선택] 희망 방문일, 통증 부위 및 요청사항 메모</p>
+        <p><strong>2. 수집 및 이용 목적</strong><br />정형외과 진료·도수치료 예약 접수, 일정 안내 및 본인 확인, 고객 문의 응대</p>
+        <p><strong>3. 보유 및 이용 기간</strong><br />상담 및 예약 안내 목적 달성 후 지체 없이 파기하며, 관련 법령(의료법 등)에 따라 보존이 필요한 경우 해당 기간 동안 안전하게 보관합니다. (미내원 단순 문의는 6개월 후 파기)</p>
+        <p><strong>4. 제3자 제공 및 처리 위탁</strong><br />원칙적으로 수집한 개인정보를 외부에 제3자 제공하거나 위탁하지 않습니다.</p>
+        <p><strong>5. 개인정보 보호책임자 (CPO)</strong><br />책임자: 대표원장 한지훈 | 문의: 02-562-0000</p>
+        <p><strong>6. 동의 거부 권리 및 불이익</strong><br />동의 거부 시 온라인 예약 접수가 제한될 수 있으며 전화 상담을 이용하실 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
